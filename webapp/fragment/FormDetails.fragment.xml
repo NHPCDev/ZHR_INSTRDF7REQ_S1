@@ -22,7 +22,7 @@
                 valueState="{viewModel>/valueState/ApplicationNo}"
                 valueStateText="{viewModel>/valueStateText/ApplicationNo}"
                 required="true"
-                editable="{= ${viewModel>/formDetails/Status} !== 'Approved' &amp;&amp; ${viewModel>/formDetails/Status} !== 'Confirmed' }"
+                editable="{= ${viewModel>/formDetails/Status} !== '03' &amp;&amp; ${viewModel>/formDetails/Status} !== '02' }"
             >
                 <core:Item
                     key="{viewModel>}"
@@ -41,7 +41,7 @@
                 valueState="{viewModel>/valueState/TradePerformed}"
                 valueStateText="{viewModel>/valueStateText/TradePerformed}"
                 required="true"
-                editable="{= ${viewModel>/formDetails/Status} !== 'Approved' &amp;&amp; ${viewModel>/formDetails/Status} !== 'Confirmed' }"
+                editable="{= ${viewModel>/formDetails/Status} !== '03' &amp;&amp; ${viewModel>/formDetails/Status} !== '02' }"
                 items="{path: '/ZHR_CDS_IT_TRADEPERFORM_F4H'}"
             >
                 <core:Item

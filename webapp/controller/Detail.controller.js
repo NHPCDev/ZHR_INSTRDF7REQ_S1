@@ -32,6 +32,7 @@ sap.ui.define([
                 if (sApplicationNo === "New") {
                     oViewModel.setProperty("/selectedYear", sYear);
                     oViewModel.setProperty("/formDetails/Status", "New");
+                    oViewModel.setProperty("/formDetails/StatusText", "New");
                     this.byId("objPageHeader").setText(
                         this.getResourceBundle().getText(
                             "createDialogTitle",
@@ -655,7 +656,7 @@ sap.ui.define([
             if (bProceed) {
                 messenger.confirm(sTitle, sText, "Confirm", null, function () {
                     BusyIndicator.show(0);
-                    this.sActionFlag = "Confirmed";
+                    this.sActionFlag = "02";
                     let oPayload = this.createRequestPayload();
                     oModel.create("/PreapprovedSet", oPayload, {
                         success: function (oResp) {
@@ -715,7 +716,7 @@ sap.ui.define([
             }
             messenger.confirm(sTitle, sText, "Confirm", null, function () {
                 BusyIndicator.show(0);
-                this.sActionFlag = "Draft";
+                this.sActionFlag = "01";
                 let oPayload = this.createRequestPayload();
                 oModel.create("/PreapprovedSet", oPayload, {
                     success: function (oResp) {
@@ -751,7 +752,7 @@ sap.ui.define([
                 CheckBox3: aDocs[2] ? (aDocs[2].selected ? "X" : "") : "",
                 CheckBox4: aDocs[3] ? (aDocs[3].selected ? "X" : "") : ""
             };
-            if (this.sActionFlag === "Confirmed") {
+            if (this.sActionFlag === "02") {
                 oPayload.BTPNotification = crypto.randomUUID();
             }
             return oPayload;

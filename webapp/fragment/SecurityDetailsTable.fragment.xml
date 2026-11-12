@@ -15,27 +15,27 @@
                 icon="sap-icon://add"
                 type="Accept"
                 press="onAddSecurityDetails"
-                visible="{= ${viewModel>/formDetails/Status} !== 'Approved' &amp;&amp; ${viewModel>/formDetails/Status} !== 'Confirmed' &amp;&amp; ${viewModel>/formDetails/TradePerformed} ==='Yes' &amp;&amp; ${viewModel>/tableLength} === 0 }"
+                visible="{= ${viewModel>/formDetails/Status} !== '03' &amp;&amp; ${viewModel>/formDetails/Status} !== '02' &amp;&amp; ${viewModel>/formDetails/TradePerformed} ==='Yes' &amp;&amp; ${viewModel>/tableLength} === 0 }"
             />
             <Button
                 text="{i18n>deleteBtnText}"
                 icon="sap-icon://delete"
                 type="Reject"
                 press="onDeleteSecurityDetails"
-                visible="{= ${viewModel>/formDetails/Status} !== 'Approved' &amp;&amp; ${viewModel>/formDetails/Status} !== 'Confirmed' &amp;&amp; ${viewModel>/formDetails/TradePerformed} ==='Yes' }"
+                visible="{= ${viewModel>/formDetails/Status} !== '03' &amp;&amp; ${viewModel>/formDetails/Status} !== '02' &amp;&amp; ${viewModel>/formDetails/TradePerformed} ==='Yes' }"
             />
             <Button
                 text="{i18n>editBtnText}"
                 icon="sap-icon://edit"
                 type="Emphasized"
                 press="onEditSecurityDetails"
-                visible="{= ${viewModel>/formDetails/Status} !== 'Approved' &amp;&amp; ${viewModel>/formDetails/Status} !== 'Confirmed' &amp;&amp; ${viewModel>/formDetails/TradePerformed} ==='Yes' }"
+                visible="{= ${viewModel>/formDetails/Status} !== '03' &amp;&amp; ${viewModel>/formDetails/Status} !== '02' &amp;&amp; ${viewModel>/formDetails/TradePerformed} ==='Yes' }"
             />
         </Toolbar>
         <Table
             id="idSecurityTable"
             items="{viewModel>/tableData}"
-            mode="{= ${viewModel>/formDetails/Status} !== 'Approved' &amp;&amp; ${viewModel>/formDetails/Status} !== 'Confirmed' &amp;&amp; ${viewModel>/formDetails/TradePerformed} ==='Yes' ? 'SingleSelectLeft' : 'None'}"
+            mode="{= ${viewModel>/formDetails/Status} !== '03' &amp;&amp; ${viewModel>/formDetails/Status} !== '02' &amp;&amp; ${viewModel>/formDetails/TradePerformed} ==='Yes' ? 'SingleSelectLeft' : 'None'}"
             updateFinished="onTableUpdateFinish"
         >
             <columns>

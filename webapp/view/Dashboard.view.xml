@@ -203,7 +203,7 @@
                                 />
                                 <Text text="{AcceptedBy}"></Text>
                                 <ObjectStatus
-                                    text="{path:'Status', formatter:'.formatter.formatTitleCase'}"
+                                    text="{path:'StatusText', formatter:'.formatter.formatTitleCase'}"
                                     class="sapMObjectStatusMedium statusBoldText"
                                     state="{path:'Status',formatter:'.formatter.formatStatusState'}"
                                 />
