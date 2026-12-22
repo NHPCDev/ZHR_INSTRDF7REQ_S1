@@ -542,6 +542,10 @@ sap.ui.define([
         },
 
         onAddSecurityDetails: async function () {
+            if (!this._checkValidityDate()) {
+                return;
+            }
+
             await this.resetValueStates();
             let oView = this.getView();
             let oViewModel = this.getModel("viewModel");
@@ -597,6 +601,9 @@ sap.ui.define([
         },
 
         onEditSecurityDetails: async function () {
+            if (!this._checkValidityDate()) {
+                return;
+            }
             await this.resetValueStates();
             const oTable = this.byId("idSecurityTable");
             let oViewModel = this.getModel("viewModel");
@@ -628,6 +635,9 @@ sap.ui.define([
         },
 
         onDeleteSecurityDetails: function (oEvent) {
+            if (!this._checkValidityDate()) {
+                return;
+            }
             const oTable = this.byId("idSecurityTable");
             const oResourceBundle = this.getResourceBundle();
             const oSelectedItem = oTable.getSelectedItem();
@@ -807,6 +817,34 @@ sap.ui.define([
             if (sTradePerformed === "No") {
                 oViewModel.setProperty("/tableData", []);
             }
-        }
+        },
+        //added by Rudra
+        _checkValidityDate: function () {
+            var oViewModel = this.getModel("viewModel");
+            var sValidityDate = oViewModel.getProperty("/formDetails/ValidityDate");
+
+            if (!sValidityDate) {
+                return true;
+            }
+
+            var oToday = new Date();
+            oToday.setHours(0, 0, 0, 0);
+
+            // Backend date format: YYYYMMDD /
+            var oValidityDate = new Date(
+                Number(sValidityDate.substring(0, 4)),
+                Number(sValidityDate.substring(4, 6)) - 1,
+                Number(sValidityDate.substring(6, 8))
+            );
+
+            oValidityDate.setHours(0, 0, 0, 0);
+
+            if (oValidityDate < oToday) {
+                messenger.error(this.getResourceBundle().getText("validityDatePassedMsg"));
+                return false;
+            }
+
+            return true;
+        },
     });
 });

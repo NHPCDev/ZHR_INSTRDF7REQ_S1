@@ -72,6 +72,18 @@
                 change="onDateChange"
                 editable="false"
             />
+            <Label
+                text="{i18n>validityDate}"
+                class="statusTextBold"
+            />
+
+            <DatePicker
+                value="{viewModel>/formDetails/ValidityDate}"
+                valueFormat="yyyyMMdd"
+                displayFormat="dd.MM.yyyy"
+                change="onDateChange"
+                editable="false"
+            />
         </f:SimpleForm>
     </VBox>
 </core:FragmentDefinition>
